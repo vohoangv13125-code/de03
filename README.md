@@ -1,8 +1,15 @@
-# de03 - Quản lý Users
+# Quan ly nguoi dung
 
-Ứng dụng Flask quản lý bảng users(id, name).
+Ung dung Python Flask voi bang user(id, name).
 
-## Chạy local bằng Docker
+## Chay local
 
-```bash
 docker compose up -d --build
+
+Truy cap: http://localhost:8083
+
+## Deploy
+
+Su dung GitHub Actions va Render Deploy Hook.
+
+Khi push len main, ung dung se tu dong deploy.
