@@ -51,3 +51,29 @@ def index():
     conn.close()
 
     return render_template("index.html", users=users)
+
+
+@app.post("/add")
+def add_user():
+    name = request.form.get("name", "").strip()
+
+    if name:
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        if using_mysql():
+            cursor.execute(
+                "INSERT INTO `user` (name) VALUES (%s)",
+                (name,)
+            )
+        else:
+            cursor.execute(
+                "INSERT INTO user (name) VALUES (?)",
+                (name,)
+            )
+
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+    return redirect("/")

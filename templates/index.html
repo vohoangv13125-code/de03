@@ -9,7 +9,14 @@
 <body class="container mt-4">
 
     <h1>Danh sách người dùng</h1>
+    <form method="post" action="/add" class="mb-3">
+        <input type="text" name="name"
+            placeholder="Nhập họ tên" required>
 
+        <button class="btn btn-primary">
+            Thêm người dùng
+        </button>
+    </form>
     <table class="table table-bordered">
         <thead>
             <tr>
