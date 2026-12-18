@@ -1,6 +1,6 @@
 # Quan ly nguoi dung
 
-Ung dung Python Flask voi bang user(id, name).
+Ung dung Python voi bang user(id, name).
 
 ## Chay local
 
