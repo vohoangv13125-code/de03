@@ -1,11 +1,9 @@
 services:
   app:
     image: hoangvo13/de03-users:1.0
-    build: .
     ports:
       - "8083:8000"
     environment:
-      PORT: 8000
       DB_HOST: mysql
       DB_USER: appuser
       DB_PASSWORD: app123
@@ -25,7 +23,7 @@ services:
       - de03_mysql_data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uappuser -papp123 userdb -e 'SELECT 1'"]
       interval: 5s
       timeout: 5s
       retries: 30
